@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MetroMovers — Urban Transit Guide</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">🚆</span>
+        <span class="logo-text">Metro<span class="accent">Movers</span></span>
+      </div>
+      <nav>
+        <a href="#calculator">Fare Calc</a>
+        <a href="#alerts">Alerts</a>
+        <a href="#transit">Transit</a>
+        <a href="#tips">Tips</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-label">YOUR URBAN TRANSIT COMPANION</p>
+      <h1>Navigate the<br/><span class="accent">City Smarter.</span></h1>
+      <p class="hero-sub">Real-time fares, routes, and commuter tips — all in one place. No app needed.</p>
+      <a href="#calculator" class="btn-primary">Calculate My Fare →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">Stations</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Transit Types</span></div>
+      <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Guide Access</span></div>
+    </div>
+  </section>
+
+  <!-- FARE CALCULATOR -->
+  <section id="calculator" class="section">
+    <div class="container">
+      <div class="section-label">FARE CALCULATOR</div>
+      <h2>How Much Will It Cost?</h2>
+
+      <div class="calculator-card">
+        <div class="calc-form">
+          <div class="form-group">
+            <label for="from-station">FROM</label>
+            <select id="from-station">
+              <option value="">-- Select Origin --</option>
+            </select>
+          </div>
+
+          <button class="swap-btn" id="swap-btn" title="Swap stations">⇄</button>
+
+          <div class="form-group">
+            <label for="to-station">TO</label>
+            <select id="to-station">
+              <option value="">-- Select Destination --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="transit-type">TRANSIT TYPE</label>
+            <select id="transit-type">
+              <option value="lrt">LRT / MRT</option>
+              <option value="jeepney">Jeepney</option>
+              <option value="bus">Bus</option>
+            </select>
+          </div>
+
+          <button class="btn-primary full-width" id="calc-btn">Calculate Fare</button>
+        </div>
+
+        <div class="calc-result" id="calc-result">
+          <div class="result-placeholder">
+            <span class="result-icon">🗺️</span>
+            <p>Select your stations and click Calculate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE ALERTS -->
+  <section id="alerts" class="section section-dark">
+    <div class="container">
+      <div class="section-label">LIVE ALERTS</div>
+      <h2>Travel Notices</h2>
+
+      <div class="alert-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="lrt">LRT/MRT</button>
+        <button class="filter-btn" data-filter="jeepney">Jeepney</button>
+        <button class="filter-btn" data-filter="bus">Bus</button>
+      </div>
+
+      <div class="alerts-grid" id="alerts-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSIT OPTIONS -->
+  <section id="transit" class="section">
+    <div class="container">
+      <div class="section-label">TRANSIT OPTIONS</div>
+      <h2>Ways to Move Around</h2>
+
+      <div class="transit-grid">
+        <div class="transit-card" data-type="lrt">
+          <div class="transit-icon">🚆</div>
+          <h3>LRT / MRT</h3>
+          <p>Fast and air-conditioned rail transit. Best for long distances across the metro.</p>
+          <div class="transit-meta">
+            <span>₱13 – ₱35</span>
+            <span>5–15 mins</span>
+          </div>
+          <button class="btn-outline toggle-detail">View Tips</button>
+          <div class="transit-detail hidden">
+            <ul>
+              <li>Buy a stored value card to skip lines</li>
+              <li>Avoid 7–9am & 5–7pm peak hours</li>
+              <li>Ladies' coach is available on all trains</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="transit-card" data-type="jeepney">
+          <div class="transit-icon">🚌</div>
+          <h3>Jeepney</h3>
+          <p>The iconic Filipino ride. Affordable and covers almost every barangay route.</p>
+          <div class="transit-meta">
+            <span>₱13 – ₱25</span>
+            <span>10–40 mins</span>
+          </div>
+          <button class="btn-outline toggle-detail">View Tips</button>
+          <div class="transit-detail hidden">
+            <ul>
+              <li>Flag it down — it won't stop unless you do</li>
+              <li>Say "para" loudly to stop at your drop-off</li>
+              <li>Pass your fare forward to the driver</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="transit-card" data-type="tricycle">
+          <div class="transit-icon">🛺</div>
+          <h3>Tricycle</h3>
+          <p>Perfect for short last-mile trips within a barangay. Negotiate the fare first!</p>
+          <div class="transit-meta">
+            <span>₱10 – ₱50</span>
+            <span>2–15 mins</span>
+          </div>
+          <button class="btn-outline toggle-detail">View Tips</button>
+          <div class="transit-detail hidden">
+            <ul>
+              <li>Fixed fare zones exist — ask locals first</li>
+              <li>Special rides cost more (no sharing)</li>
+              <li>Not allowed on main highways</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS SEARCH -->
+  <section id="tips" class="section section-dark">
+    <div class="container">
+      <div class="section-label">COMMUTER TIPS</div>
+      <h2>Smart Travel Advice</h2>
+
+      <div class="search-bar">
+        <input type="text" id="tips-search" placeholder="Search tips (e.g. rush hour, payment, safety)..." />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <div class="tips-grid" id="tips-grid">
+        <!-- Filled by JS -->
+      </div>
+      <p id="no-results" class="hidden">No tips found. Try a different keyword.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <div class="logo">
+        <span class="logo-icon">🚆</span>
+        <span class="logo-text">Metro<span class="accent">Movers</span></span>
+      </div>
+      <p>Built for Filipino commuters. All fares are estimates only.</p>
+      <p class="footer-small">MetroMovers © 2025 — A Student Frontend Project</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
